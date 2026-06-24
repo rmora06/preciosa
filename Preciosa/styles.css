@@ -1,0 +1,205 @@
+/* Variables de Color */
+:root {
+  --bg-color: #fcfbf7; /* Beige muy suave / blanco roto */
+  --text-color: #2f3e2d; /* Verde oliva profundo */
+  --text-light: #5b7057; /* Verde oliva más claro para fechas */
+  --accent-yellow: #fdf5c9; /* Amarillo pastel */
+  --white: #ffffff;
+  --line-color: #a4b49f; /* Verde oliva desaturado para la línea */
+}
+
+/* Reseteo básico y tipografía */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background-color: var(--bg-color);
+  font-family: 'Inter', sans-serif;
+  color: var(--text-color);
+  overflow-x: hidden; /* Evita scroll horizontal en iPhone */
+}
+
+/* Margaritas decorativas de fondo fijo */
+body::before, body::after {
+  content: "🌼";
+  position: fixed;
+  font-size: 2.5rem;
+  opacity: 0.12;
+  z-index: -1;
+  pointer-events: none;
+}
+body::before { top: 12%; left: 5%; }
+body::after { bottom: 15%; right: 5%; }
+
+/* Cabecera */
+.hero {
+  text-align: center;
+  padding: 60px 20px 30px;
+}
+.hero h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: 2.5rem;
+  color: var(--text-color);
+  margin-bottom: 10px;
+}
+.hero p {
+  color: var(--text-light);
+  font-size: 1rem;
+}
+
+/* Contenedor principal de la línea de tiempo */
+.timeline-container {
+  position: relative;
+  max-width: 500px; /* Ancho ideal para móviles */
+  margin: 0 auto;
+  padding: 20px;
+}
+
+/* La línea vertical */
+.timeline-line {
+  position: absolute;
+  left: 38px; /* Posicionada a la izquierda para dejar espacio a la tarjeta */
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  background-color: var(--line-color);
+  border-radius: 3px;
+}
+
+/* Contenedor de cada momento */
+.timeline-item {
+  position: relative;
+  margin-bottom: 50px;
+  padding-left: 60px; /* Espacio para que no pise la línea */
+  
+  /* Estado inicial para la animación de JS */
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+}
+
+/* Clase que JS añade para que aparezca */
+.timeline-item.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* El icono de la margarita sobre la línea */
+.margarita-icon {
+  position: absolute;
+  left: 14px; /* Centrado sobre la línea */
+  top: 0;
+  font-size: 1.5rem;
+  background-color: var(--bg-color); /* Para tapar la línea de fondo */
+  border-radius: 50%;
+  padding: 5px;
+  z-index: 2;
+}
+
+/* La tarjeta blanca */
+.timeline-content {
+  background-color: var(--white);
+  border-radius: 20px;
+  padding: 20px;
+  box-shadow: 0 8px 25px rgba(47, 62, 45, 0.06); /* Sombra suave verdosa */
+}
+
+/* Tarjeta especial del final */
+.timeline-content.highlight {
+  background-color: var(--accent-yellow);
+  border: 2px solid var(--white);
+}
+
+/* Estilos de los textos en la tarjeta */
+.date {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-light);
+  margin-bottom: 12px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.timeline-content h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.4rem;
+  margin-top: 15px;
+  margin-bottom: 8px;
+}
+
+.timeline-content p {
+  font-size: 0.95rem;
+  line-height: 1.5;
+  color: var(--text-color);
+}
+
+/* Las imágenes */
+.timeline-img {
+  width: 100%;
+  height: 220px;
+  object-fit: cover; /* Para que la foto no se deforme */
+  border-radius: 12px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+  cursor: pointer;
+  transition: transform 0.3s ease;
+}
+
+/* Pequeño feedback visual al tocar la imagen */
+.timeline-img:active {
+  transform: scale(0.98);
+}
+
+/* --- Pantalla de Inicio --- */
+#start-screen {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100vh;
+  background-color: var(--bg-color);
+  z-index: 100; /* Para que esté por encima de todo */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transition: opacity 0.8s ease, visibility 0.8s ease;
+}
+
+/* Clase que usaremos en JS para ocultarla */
+#start-screen.hidden {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.start-content {
+  text-align: center;
+  padding: 20px;
+}
+
+.start-content h2 {
+  font-family: 'Playfair Display', serif;
+  color: var(--text-color);
+  font-size: 2rem;
+  margin-bottom: 30px;
+}
+
+#start-btn {
+  background-color: var(--text-color);
+  color: var(--white);
+  border: none;
+  padding: 15px 35px;
+  font-size: 1.1rem;
+  font-family: 'Inter', sans-serif;
+  border-radius: 30px;
+  cursor: pointer;
+  box-shadow: 0 4px 15px rgba(47, 62, 45, 0.2);
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+#start-btn:active {
+  transform: scale(0.95);
+  background-color: var(--text-light);
+}
